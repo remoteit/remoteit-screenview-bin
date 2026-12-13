@@ -1,0 +1,33 @@
+pkgbase = remoteit-screenview-bin
+	pkgdesc = remote.it ScreenView: see and control this machine's screen from a browser (a service on loopback, 127.0.0.1:7791)
+	pkgver = 3.0.4
+	pkgrel = 1
+	url = https://remote.it
+	install = remoteit-screenview.install
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-Proprietary
+	depends = glibc
+	depends = systemd
+	depends = sh
+	optdepends = remoteit: reach ScreenView from anywhere through remote.it
+	optdepends = v4l2loopback-dkms: the virtual camera (Local Camera - Use As Remote Camera), with the kernel headers
+	optdepends = v4l2loopback-utils: v4l2loopback-ctl, a camera device where v4l2loopback is already loaded for others
+	optdepends = libglvnd: EGL and GLES for the GPU readback of the screen
+	provides = remoteit-screenview=3.0.4
+	provides = screenview
+	conflicts = remoteit-screenview
+	conflicts = screenview
+	noextract = remoteit-screenview-3.0.4-1-x86_64.pkg.tar.zst
+	noextract = remoteit-screenview-3.0.4-1-aarch64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	backup = etc/default/remoteit-screenview
+	source = LICENSE
+	sha256sums = f06418d64b599a16470f7e4fa2617b4b9ed7e0dd2ec38d04772fec67b0b87283
+	source_x86_64 = https://github.com/remoteit/remoteit-screenview-bin/releases/download/v3.0.4/remoteit-screenview-3.0.4-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = cccff1cfc801fd77fcf31bfe0e6c5b7dbe7d092e3c7c9a15758a943999b1cc9e
+	source_aarch64 = https://github.com/remoteit/remoteit-screenview-bin/releases/download/v3.0.4/remoteit-screenview-3.0.4-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = fe7e25b9140ff20884db79a2effeb55ed8d30a5142374250a09b72d1ec4f610f
+
+pkgname = remoteit-screenview-bin

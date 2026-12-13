@@ -1,0 +1,46 @@
+# remote.it ScreenView: pacman's scriptlets, as the deb's (tools/release/linux). Where the package's files are present
+# (after install and upgrade, before removal) they run the deb's own scripts, installed in
+# /usr/share/remoteit-screenview; before install and after removal, where they are not, the same steps are here.
+
+# before install or upgrade: the JPEG ScreenView's service (package "screenview", which this one replaces) may hold
+# the screen, so it is stopped and disabled first (preinstall.sh). pacman removes a conflicting package before this
+# one's pre_install, its unit file with it, while systemd still runs its service: stopped too where it is active.
+pre_install() {
+	if [ -e /etc/systemd/system/screenview.service ] || [ -e /usr/lib/systemd/system/screenview.service ] ||
+		[ -e /lib/systemd/system/screenview.service ] ||
+		{ [ -d /run/systemd/system ] && systemctl is-active --quiet screenview.service 2>/dev/null; }; then
+		if [ -d /run/systemd/system ]; then
+			systemctl stop screenview.service 2>/dev/null || true
+		fi
+		systemctl disable screenview.service 2>/dev/null || true
+	fi
+}
+
+pre_upgrade() {
+	pre_install
+}
+
+# after install or upgrade: uinput loaded, what the JPEG ScreenView left cleared, the service enabled and (re)started,
+# so an upgrade runs the new binary
+post_install() {
+	sh /usr/share/remoteit-screenview/postinstall.sh
+}
+
+post_upgrade() {
+	post_install
+}
+
+# before removal (pacman calls it on removal alone, never on an upgrade): the service stopped and disabled, and what
+# the server changed put back (the microphones it muted, the remote printer a viewer added)
+pre_remove() {
+	sh /usr/share/remoteit-screenview/preremove.sh remove
+}
+
+# after removal: the server's state (/var/lib/screenview-ultra: the audit log, what it muted) goes too, as rpm's erase
+# removes it (pacman has no purge); /etc/default/remoteit-screenview stays as .pacsave where it was edited
+post_remove() {
+	if [ -d /run/systemd/system ]; then
+		systemctl daemon-reload || true
+	fi
+	rm -rf /var/lib/screenview-ultra
+}
