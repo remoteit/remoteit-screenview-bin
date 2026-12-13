@@ -17,6 +17,9 @@ Then open <http://127.0.0.1:7791/> on the same machine. <http://127.0.0.1:7791/s
 step. ScreenView answers only on the machine itself; to reach it from anywhere, add port 7791 as a service in
 [remote.it](https://remote.it).
 
+**There is no login.** Anyone who can reach that address can see and control the screen, including other users of the
+same machine. Don't open port 7791 to a network you don't trust.
+
 If you installed ScreenView from a downloaded package before, pacman asks to remove it: answer yes. Its audit log is
 deleted, and edited settings are kept as `/etc/default/remoteit-screenview.pacsave`.
 
